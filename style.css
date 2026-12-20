@@ -1,0 +1,154 @@
+/* Bergland-Stube – gemeinsames Aussehen der öffentlichen Seiten */
+:root {
+  --ink: #2b2a26;
+  --muted: #6b675d;
+  --line: #e2dccd;
+  --bg: #faf7f0;
+  --card: #ffffff;
+  --accent: #7a4b2a;
+  --accent-soft: #efe4d6;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font: 17px/1.6 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a { color: var(--accent); }
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+header.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+header.site .wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.brand { font-size: 1.35rem; text-decoration: none; color: var(--ink); }
+.brand small { display: block; font: 0.8rem/1.2 system-ui, sans-serif; color: var(--muted); }
+
+nav.top a {
+  font: 0.95rem system-ui, sans-serif;
+  text-decoration: none;
+  margin-left: 18px;
+}
+
+.hero { padding: 48px 0 24px; }
+.hero h1 { font-size: 2.4rem; font-weight: normal; margin: 0 0 10px; line-height: 1.15; }
+.hero p { max-width: 640px; color: var(--muted); margin: 0; font-size: 1.1rem; }
+
+section { padding: 28px 0; }
+section h2 { font-weight: normal; font-size: 1.6rem; margin: 0 0 12px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.gallery figure { margin: 0; }
+
+.gallery img,
+.gallery .ph {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery figure:first-child img,
+.gallery figure:first-child .ph { aspect-ratio: auto; height: 100%; }
+
+.gallery .ph {
+  background: linear-gradient(135deg, #e9dfcf, #d8c7ad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a7660;
+  font: 0.9rem system-ui, sans-serif;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.facts strong { display: block; font-weight: normal; font-size: 1.1rem; }
+.facts span { font: 0.9rem/1.4 system-ui, sans-serif; color: var(--muted); }
+
+.steps { padding-left: 1.2em; }
+.steps li { margin-bottom: 6px; }
+
+.calendar-frame,
+.form-frame {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  display: block;
+}
+
+.calendar-frame { height: 520px; }
+.form-frame { height: 1180px; }
+
+.note {
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font: 0.95rem/1.5 system-ui, sans-serif;
+}
+
+footer.site {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 22px 0 40px;
+  font: 0.9rem system-ui, sans-serif;
+  color: var(--muted);
+}
+
+footer.site a { margin-right: 16px; }
+
+/* Textseiten (Datenschutz, Impressum) */
+.text { padding: 36px 0; max-width: 720px; }
+.text h1 { font-weight: normal; font-size: 2rem; }
+.text h2 { font-weight: normal; font-size: 1.3rem; margin-top: 28px; }
+.text p, .text li { font-size: 1rem; }
+
+@media (max-width: 700px) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+  .gallery figure:first-child img,
+  .gallery figure:first-child .ph { aspect-ratio: 4 / 3; height: auto; }
+  .facts { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.9rem; }
+  .form-frame { height: 1500px; }
+  nav.top a { margin: 0 14px 0 0; }
+}
